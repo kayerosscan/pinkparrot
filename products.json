@@ -1,21 +1,5 @@
 [
   {
-    "id": "suit-001",
-    "name": "Royal Magenta Anarkali",
-    "price": 2500,
-    "description": "Elegant magenta unstitched anarkali suit with intricate golden embroidery. Includes dupatta and bottom fabric.",
-    "category": "Anarkali",
-    "featured": false,
-    "images": [
-      "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Front",
-      "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Back",
-      "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Detail"
-    ],
-    "fabric": "Georgette",
-    "pieces": 3,
-    "available": true
-  },
-  {
     "id": "suit-002",
     "name": "Sky Blue Palazzo Set",
     "price": 1800,
