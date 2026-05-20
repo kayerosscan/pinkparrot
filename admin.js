@@ -13,6 +13,7 @@
     function init() {
         setupLogin();
         setupForm();
+        setupEditModal();
         setupLogout();
         setupRefresh();
         setupImagePreview();
@@ -118,10 +119,11 @@
             <div class="product-item">
                 <img class="product-item__image" src="${p.images[0]}" alt="${p.name}" />
                 <div class="product-item__info">
-                    <div class="product-item__name">${p.name} ${p.featured ? '⭐' : ''}</div>
+                    <div class="product-item__name">${p.name} ${p.featured ? '⭐' : ''} ${!p.available ? '🚫' : ''}</div>
                     <div class="product-item__meta">₹${p.price} · ${p.category} · ${p.fabric || 'N/A'} · ${p.images.length} image(s)</div>
                 </div>
                 <div class="product-item__actions">
+                    <button class="product-item__edit" onclick="window.adminEditProduct(${i})">✏️ Edit</button>
                     <button class="product-item__featured" onclick="window.adminToggleFeatured(${i})">
                         ${p.featured ? '★ Unfeature' : '☆ Feature'}
                     </button>
@@ -264,6 +266,134 @@
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Upload & Add Product';
+            }
+        });
+
+        function setStatus(type, msg) {
+            status.className = 'form-status ' + type;
+            status.textContent = msg;
+        }
+    }
+
+    // ========== Edit Product ==========
+    window.adminEditProduct = function (index) {
+        const p = products[index];
+        document.getElementById('editProdIndex').value = index;
+        document.getElementById('editProdName').value = p.name;
+        document.getElementById('editProdPrice').value = p.price;
+        document.getElementById('editProdCategory').value = p.category;
+        document.getElementById('editProdFabric').value = p.fabric || '';
+        document.getElementById('editProdPieces').value = p.pieces || 3;
+        document.getElementById('editProdFeatured').value = p.featured ? 'true' : 'false';
+        document.getElementById('editProdAvailable').value = p.available !== false ? 'true' : 'false';
+        document.getElementById('editProdDescription').value = p.description || '';
+
+        // Show current images with remove buttons
+        const currentImgs = document.getElementById('editCurrentImages');
+        currentImgs.innerHTML = p.images.map((img, imgIdx) => `
+            <div class="edit-image-thumb" data-img-index="${imgIdx}">
+                <img src="${img}" alt="Image ${imgIdx + 1}" />
+                <button type="button" class="edit-image-remove" onclick="window.adminRemoveImage(${index}, ${imgIdx})">×</button>
+            </div>
+        `).join('');
+
+        document.getElementById('editImagePreview').innerHTML = '';
+        document.getElementById('editProdImages').value = '';
+        document.getElementById('editFormStatus').className = 'form-status';
+        document.getElementById('editFormStatus').textContent = '';
+
+        document.getElementById('editModal').style.display = 'flex';
+    };
+
+    // Remove an existing image from product
+    window.adminRemoveImage = function (prodIndex, imgIndex) {
+        if (products[prodIndex].images.length <= 1) {
+            alert('Cannot remove the last image. A product must have at least one image.');
+            return;
+        }
+        products[prodIndex].images.splice(imgIndex, 1);
+        // Re-render current images in the edit modal
+        window.adminEditProduct(prodIndex);
+    };
+
+    function setupEditModal() {
+        const modal = document.getElementById('editModal');
+        const overlay = document.getElementById('editOverlay');
+        const closeBtn = document.getElementById('editClose');
+        const form = document.getElementById('editProductForm');
+        const status = document.getElementById('editFormStatus');
+        const newImagesInput = document.getElementById('editProdImages');
+        const newImagesPreview = document.getElementById('editImagePreview');
+
+        function closeModal() { modal.style.display = 'none'; }
+        overlay.addEventListener('click', closeModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        // Preview new images
+        newImagesInput.addEventListener('change', () => {
+            newImagesPreview.innerHTML = '';
+            Array.from(newImagesInput.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    newImagesPreview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('editProductBtn');
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            setStatus('loading', 'Saving changes...');
+
+            try {
+                const index = parseInt(document.getElementById('editProdIndex').value);
+                const product = products[index];
+
+                product.name = document.getElementById('editProdName').value.trim();
+                product.price = parseInt(document.getElementById('editProdPrice').value);
+                product.category = document.getElementById('editProdCategory').value.trim();
+                product.fabric = document.getElementById('editProdFabric').value.trim();
+                product.pieces = parseInt(document.getElementById('editProdPieces').value) || 3;
+                product.description = document.getElementById('editProdDescription').value.trim();
+                product.available = document.getElementById('editProdAvailable').value === 'true';
+
+                const newFeatured = document.getElementById('editProdFeatured').value === 'true';
+                if (newFeatured && !product.featured) {
+                    products.forEach(p => p.featured = false);
+                }
+                product.featured = newFeatured;
+
+                // Upload new images if any
+                const files = newImagesInput.files;
+                if (files.length > 0) {
+                    for (let i = 0; i < files.length; i++) {
+                        setStatus('loading', `Uploading new image ${i + 1} of ${files.length}...`);
+                        const imgIndex = product.images.length + i;
+                        const url = await uploadImage(files[i], product.id, imgIndex);
+                        product.images.push(url);
+                    }
+                }
+
+                if (!product.name || !product.price || !product.category) {
+                    throw new Error('Name, price, and category are required.');
+                }
+
+                setStatus('loading', 'Saving product data...');
+                await saveProducts();
+
+                setStatus('success', `✅ Product "${product.name}" updated!`);
+                renderProductsList();
+                setTimeout(closeModal, 1500);
+            } catch (e) {
+                setStatus('error', '❌ Error: ' + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Changes';
             }
         });
 

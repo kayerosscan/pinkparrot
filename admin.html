@@ -108,6 +108,78 @@
                 <div class="products-list" id="productsList"></div>
             </section>
         </div>
+
+        <!-- ========== EDIT MODAL ========== -->
+        <div class="edit-modal" id="editModal" style="display:none;">
+            <div class="edit-modal__overlay" id="editOverlay"></div>
+            <div class="edit-modal__content">
+                <div class="edit-modal__header">
+                    <h2>Edit Product</h2>
+                    <button class="edit-modal__close" id="editClose">&times;</button>
+                </div>
+                <form id="editProductForm" class="product-form">
+                    <input type="hidden" id="editProdIndex" />
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProdName">Product Name *</label>
+                            <input type="text" id="editProdName" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="editProdPrice">Price (₹) *</label>
+                            <input type="number" id="editProdPrice" required />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProdCategory">Category *</label>
+                            <input type="text" id="editProdCategory" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="editProdFabric">Fabric</label>
+                            <input type="text" id="editProdFabric" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProdPieces">Pieces</label>
+                            <input type="number" id="editProdPieces" />
+                        </div>
+                        <div class="form-group">
+                            <label for="editProdFeatured">Featured?</label>
+                            <select id="editProdFeatured">
+                                <option value="false">No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editProdAvailable">Available?</label>
+                            <select id="editProdAvailable">
+                                <option value="true">Yes</option>
+                                <option value="false">No (Out of stock)</option>
+                            </select>
+                        </div>
+                        <div class="form-group"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProdDescription">Description</label>
+                        <textarea id="editProdDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Images</label>
+                        <div class="image-preview" id="editCurrentImages"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProdImages">Add More Images (optional)</label>
+                        <input type="file" id="editProdImages" accept="image/*" multiple />
+                        <div class="image-preview" id="editImagePreview"></div>
+                    </div>
+                    <button type="submit" class="btn btn--primary" id="editProductBtn">Save Changes</button>
+                    <div class="form-status" id="editFormStatus"></div>
+                </form>
+            </div>
+        </div>
     </div>
 
     <script src="admin.js"></script>
