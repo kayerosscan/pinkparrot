@@ -5,7 +5,7 @@
     "price": 2500,
     "description": "Elegant magenta unstitched anarkali suit with intricate golden embroidery. Includes dupatta and bottom fabric.",
     "category": "Anarkali",
-    "featured": true,
+    "featured": false,
     "images": [
       "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Front",
       "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Back",
@@ -57,6 +57,20 @@
       "https://via.placeholder.com/800x1000/fd7e14/ffffff?text=Peach+Sharara+Detail"
     ],
     "fabric": "Faux Georgette",
+    "pieces": 3,
+    "available": true
+  },
+  {
+    "id": "suit-1779283568950",
+    "name": "Royal Magenta Anarkali",
+    "price": 1200,
+    "description": "Good",
+    "category": "Anarkali",
+    "featured": true,
+    "images": [
+      "https://raw.githubusercontent.com/kayerosscan/pinkparrot/main/assets/products/suit-1779283568950_0.jpeg"
+    ],
+    "fabric": "A",
     "pieces": 3,
     "available": true
   }
