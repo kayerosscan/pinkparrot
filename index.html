@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PinkParrot — Beautiful unstitched suits, handpicked with love. Browse and order via WhatsApp." />
+    <title>PinkParrot — Unstitched Suits Collection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ========== NAV ========== -->
+    <nav class="nav" id="nav">
+        <div class="nav__inner container">
+            <a href="#" class="nav__brand">
+                <span class="nav__brand-icon">🦜</span>
+                <span class="nav__brand-text">PinkParrot</span>
+            </a>
+
+            <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav__links" id="navLinks">
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="admin.html" class="nav__admin-link">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <header class="hero" id="hero">
+        <div class="hero__content container">
+            <h1 class="hero__title">PinkParrot</h1>
+            <p class="hero__subtitle">Unstitched Suits — Handpicked with Love 🧵</p>
+            <a href="#collection" class="btn btn--primary">Browse Collection</a>
+        </div>
+    </header>
+
+    <!-- ========== FEATURED PRODUCT (Big Carousel) ========== -->
+    <section class="featured" id="featured">
+        <div class="container">
+            <h2 class="section__title">✨ Featured</h2>
+            <div class="featured__wrapper">
+                <div class="featured__carousel">
+                    <div class="carousel" id="featuredCarousel">
+                        <div class="carousel__track" id="featuredTrack"></div>
+                        <button class="carousel__btn carousel__btn--prev" id="featuredPrev">❮</button>
+                        <button class="carousel__btn carousel__btn--next" id="featuredNext">❯</button>
+                        <div class="carousel__dots" id="featuredDots"></div>
+                    </div>
+                </div>
+                <div class="featured__info" id="featuredInfo">
+                    <!-- Filled dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ALL PRODUCTS (Tiles) ========== -->
+    <section class="collection" id="collection">
+        <div class="container">
+            <h2 class="section__title">Our Collection</h2>
+            <div class="collection__filters">
+                <button class="filter-btn active" data-category="all">All</button>
+            </div>
+            <div class="collection__grid" id="collectionGrid">
+                <!-- Tiles loaded dynamically -->
+            </div>
+            <p class="collection__empty" id="collectionEmpty" style="display:none;">
+                No products available yet. Check back soon! 🛍️
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section__title">About PinkParrot</h2>
+            <p class="about__text">
+                Welcome to <strong>PinkParrot</strong> — your destination for beautiful unstitched suits.
+                We handpick each piece for quality, design, and value. No complicated checkout — just browse,
+                pick what you love, and message us on WhatsApp or call to place your order!
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section__title">How to Order</h2>
+            <div class="contact__grid">
+                <div class="contact__card">
+                    <span class="contact__icon">💬</span>
+                    <h3>WhatsApp</h3>
+                    <p>Send us a message with the product name and we'll get back to you!</p>
+                    <a href="#" class="btn btn--whatsapp" id="whatsappLink">Chat on WhatsApp</a>
+                </div>
+                <div class="contact__card">
+                    <span class="contact__icon">📞</span>
+                    <h3>Call Us</h3>
+                    <p>Prefer talking? Give us a ring!</p>
+                    <a href="#" class="btn btn--phone" id="phoneLink">
+                        <span id="phoneDisplay">Call Now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 PinkParrot. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ========== PRODUCT MODAL (with carousel) ========== -->
+    <div class="modal" id="productModal">
+        <div class="modal__overlay" id="modalOverlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose">&times;</button>
+            <div class="modal__body">
+                <div class="modal__carousel">
+                    <div class="carousel" id="modalCarousel">
+                        <div class="carousel__track" id="modalTrack"></div>
+                        <button class="carousel__btn carousel__btn--prev" id="modalPrev">❮</button>
+                        <button class="carousel__btn carousel__btn--next" id="modalNext">❯</button>
+                        <div class="carousel__dots" id="modalDots"></div>
+                    </div>
+                </div>
+                <div class="modal__details">
+                    <h2 class="modal__title" id="modalTitle"></h2>
+                    <p class="modal__price" id="modalPrice"></p>
+                    <p class="modal__description" id="modalDescription"></p>
+                    <div class="modal__meta" id="modalMeta"></div>
+                    <a href="#" class="btn btn--whatsapp btn--large" id="modalWhatsapp">
+                        💬 Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

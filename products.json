@@ -1,0 +1,63 @@
+[
+  {
+    "id": "suit-001",
+    "name": "Royal Magenta Anarkali",
+    "price": 2500,
+    "description": "Elegant magenta unstitched anarkali suit with intricate golden embroidery. Includes dupatta and bottom fabric.",
+    "category": "Anarkali",
+    "featured": true,
+    "images": [
+      "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Front",
+      "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Back",
+      "https://via.placeholder.com/800x1000/d63384/ffffff?text=Royal+Magenta+Detail"
+    ],
+    "fabric": "Georgette",
+    "pieces": 3,
+    "available": true
+  },
+  {
+    "id": "suit-002",
+    "name": "Sky Blue Palazzo Set",
+    "price": 1800,
+    "description": "Light and breezy sky blue unstitched palazzo suit. Perfect for summer occasions.",
+    "category": "Palazzo",
+    "featured": false,
+    "images": [
+      "https://via.placeholder.com/800x1000/0dcaf0/ffffff?text=Sky+Blue+Front",
+      "https://via.placeholder.com/800x1000/0dcaf0/ffffff?text=Sky+Blue+Detail"
+    ],
+    "fabric": "Cotton Silk",
+    "pieces": 3,
+    "available": true
+  },
+  {
+    "id": "suit-003",
+    "name": "Emerald Green Straight Cut",
+    "price": 2200,
+    "description": "Sophisticated emerald green straight cut suit with mirror work and thread embroidery.",
+    "category": "Straight Cut",
+    "featured": false,
+    "images": [
+      "https://via.placeholder.com/800x1000/198754/ffffff?text=Emerald+Front",
+      "https://via.placeholder.com/800x1000/198754/ffffff?text=Emerald+Back"
+    ],
+    "fabric": "Chanderi",
+    "pieces": 3,
+    "available": true
+  },
+  {
+    "id": "suit-004",
+    "name": "Peach Sharara Suit",
+    "price": 3200,
+    "description": "Gorgeous peach sharara suit with heavy dupatta work. Ideal for weddings and festive occasions.",
+    "category": "Sharara",
+    "featured": false,
+    "images": [
+      "https://via.placeholder.com/800x1000/fd7e14/ffffff?text=Peach+Sharara+Front",
+      "https://via.placeholder.com/800x1000/fd7e14/ffffff?text=Peach+Sharara+Detail"
+    ],
+    "fabric": "Faux Georgette",
+    "pieces": 3,
+    "available": true
+  }
+]

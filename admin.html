@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PinkParrot — Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+    <div class="admin" id="adminApp">
+
+        <!-- ========== LOGIN ========== -->
+        <div class="login" id="loginPanel">
+            <div class="login__card">
+                <h1>🦜 PinkParrot Admin</h1>
+                <p>Enter your GitHub Personal Access Token to manage products.</p>
+                <div class="form-group">
+                    <label for="ghToken">GitHub Token</label>
+                    <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
+                </div>
+                <div class="form-group">
+                    <label for="ghRepo">Repository (owner/repo)</label>
+                    <input type="text" id="ghRepo" value="kayerosscan/pinkparrot" />
+                </div>
+                <button class="btn btn--primary" id="loginBtn">Login</button>
+                <p class="login__error" id="loginError"></p>
+                <div class="login__help">
+                    <details>
+                        <summary>How to get a token?</summary>
+                        <ol>
+                            <li>Go to <a href="https://github.com/settings/tokens" target="_blank">GitHub → Settings → Tokens</a></li>
+                            <li>Generate a new token (classic)</li>
+                            <li>Select <code>repo</code> scope</li>
+                            <li>Copy and paste it here</li>
+                        </ol>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== DASHBOARD ========== -->
+        <div class="dashboard" id="dashboard" style="display:none;">
+            <header class="dashboard__header">
+                <h1>🦜 PinkParrot Admin</h1>
+                <div class="dashboard__actions">
+                    <button class="btn btn--small" id="refreshBtn">🔄 Refresh</button>
+                    <button class="btn btn--small btn--danger" id="logoutBtn">Logout</button>
+                </div>
+            </header>
+
+            <!-- Add Product Form -->
+            <section class="dashboard__section">
+                <h2>Add New Product</h2>
+                <form id="addProductForm" class="product-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodName">Product Name *</label>
+                            <input type="text" id="prodName" required placeholder="e.g. Royal Magenta Anarkali" />
+                        </div>
+                        <div class="form-group">
+                            <label for="prodPrice">Price (₹) *</label>
+                            <input type="number" id="prodPrice" required placeholder="e.g. 2500" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodCategory">Category *</label>
+                            <input type="text" id="prodCategory" required placeholder="e.g. Anarkali, Sharara, Palazzo" />
+                        </div>
+                        <div class="form-group">
+                            <label for="prodFabric">Fabric</label>
+                            <input type="text" id="prodFabric" placeholder="e.g. Georgette, Cotton Silk" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodPieces">Pieces</label>
+                            <input type="number" id="prodPieces" value="3" />
+                        </div>
+                        <div class="form-group">
+                            <label for="prodFeatured">Featured?</label>
+                            <select id="prodFeatured">
+                                <option value="false">No</option>
+                                <option value="true">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="prodDescription">Description</label>
+                        <textarea id="prodDescription" rows="3" placeholder="Describe the product..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prodImages">Images * (select one or more)</label>
+                        <input type="file" id="prodImages" accept="image/*" multiple required />
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+                    <button type="submit" class="btn btn--primary" id="addProductBtn">Upload & Add Product</button>
+                    <div class="form-status" id="formStatus"></div>
+                </form>
+            </section>
+
+            <!-- Existing Products -->
+            <section class="dashboard__section">
+                <h2>Existing Products (<span id="productCount">0</span>)</h2>
+                <div class="products-list" id="productsList"></div>
+            </section>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
