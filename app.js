@@ -21,7 +21,7 @@
     // ========== Load Config ==========
     async function loadConfig() {
         try {
-            const res = await fetch('config.json');
+            const res = await fetch('config.json?t=' + Date.now());
             config = await res.json();
         } catch (e) {
             console.warn('Could not load config.json, using defaults');
@@ -32,7 +32,7 @@
     // ========== Load Products ==========
     async function loadProducts() {
         try {
-            const res = await fetch('products.json');
+            const res = await fetch('products.json?t=' + Date.now());
             products = await res.json();
         } catch (e) {
             console.warn('Could not load products.json');
